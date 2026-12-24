@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jayasri Royal Time | Premium Watches & Clocks</title>
+<meta name="claude:search" content="Single-page website for Jayasri Royal Time, a watch shop. Browse digital, analog and smart watches and wall clocks by category, then send an order enquiry through WhatsApp. Dark red and black theme. Similar to a boutique watch store site.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        brand: { 50:'#fdf2f2', 100:'#fbe0e0', 300:'#e66b6b', 500:'#b91c1c', 600:'#991b1b', 700:'#7f1d1d', 800:'#5f1313', 900:'#3b0a0a' },
+        ink: { 900:'#050505', 800:'#0d0d0d', 700:'#161616', 600:'#1f1f1f', 500:'#2b2b2b' }
+      },
+      fontFamily: { heading: ['"Playfair Display"','serif'], body: ['Inter','sans-serif'] }
+    } }
+  };
+  window.PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#1a0707"/><circle cx="200" cy="140" r="70" fill="none" stroke="#b91c1c" stroke-width="6"/><path d="M200 140V95M200 140l30 20" stroke="#fff" stroke-width="6" stroke-linecap="round"/><text x="200" y="265" font-family="serif" font-size="18" fill="#e66b6b" text-anchor="middle">Jayasri Royal Time</text></svg>');
+</script>
+<style>
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body { background:#050505; color:#e5e5e5; }
+  header.top { padding-top: env(safe-area-inset-top, 0px); }
+  main { padding-top: calc(4rem + env(safe-area-inset-top, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .section-view { display:none; animation: fade .5s ease; }
+  .section-view.active { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:none;} }
+  .gold-text { background:linear-gradient(90deg,#e66b6b,#b91c1c,#e66b6b); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .nav-link.active { color:#fff; border-bottom-color:#b91c1c; }
+  .card-hover { transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow:0 18px 40px -12px rgba(185,28,28,.45); border-color:#b91c1c; }
+  .hero-bg { background: radial-gradient(circle at 80% 20%, rgba(185,28,28,.35), transparent 50%), radial-gradient(circle at 10% 90%, rgba(127,29,29,.4), transparent 45%), #050505; }
+  input, select, textarea { background:#0d0d0d; border:1px solid #2b2b2b; color:#fff; border-radius:.6rem; padding:.7rem .9rem; width:100%; outline:none; transition:border-color .2s, box-shadow .2s; }
+  input:focus, select:focus, textarea:focus { border-color:#b91c1c; box-shadow:0 0 0 3px rgba(185,28,28,.25); }
+  select option { background:#0d0d0d; }
+</style>
+</head>
+<body class="font-body antialiased">
+
+<header class="top fixed top-0 inset-x-0 z-50 bg-ink-900/90 backdrop-blur border-b border-brand-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <button data-nav="home" class="flex items-center gap-2">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="font-heading text-lg sm:text-xl font-bold text-white">Jayasri <span class="text-brand-500">Royal Time</span></span>
+    </button>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+      <button data-nav="home" class="nav-link border-b-2 border-transparent py-1 hover:text-white">Home</button>
+      <button data-nav="catalog" class="nav-link border-b-2 border-transparent py-1 hover:text-white">Collection</button>
+      <button data-nav="booking" class="nav-link border-b-2 border-transparent py-1 hover:text-white">Order / Enquiry</button>
+      <button data-nav="about" class="nav-link border-b-2 border-transparent py-1 hover:text-white">About</button>
+    </nav>
+    <button data-nav="booking" class="hidden md:inline-block bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold px-5 py-2 rounded-full transition">Enquire Now</button>
+    <button id="menuBtn" class="md:hidden text-white p-2" aria-label="Menu">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h20M3 13h20M3 19h20"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-ink-800 border-t border-brand-800 px-4 py-3 space-y-1">
+    <button data-nav="home" class="nav-link block w-full text-left py-2 text-gray-300">Home</button>
+    <button data-nav="catalog" class="nav-link block w-full text-left py-2 text-gray-300">Collection</button>
+    <button data-nav="booking" class="nav-link block w-full text-left py-2 text-gray-300">Order / Enquiry</button>
+    <button data-nav="about" class="nav-link block w-full text-left py-2 text-gray-300">About</button>
+  </div>
+</header>
+
+<main class="min-h-screen">
+
+  <section id="home" class="section-view active">
+    <div class="hero-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block text-xs tracking-[.3em] uppercase text-brand-300 border border-brand-700 rounded-full px-4 py-1 mb-6">Trusted Timekeepers</span>
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">Time, Worn with <span class="gold-text">Royal Elegance</span></h1>
+          <p class="mt-6 text-gray-400 text-lg max-w-xl">Discover digital, analog and smart watches, plus statement wall clocks, handpicked at Jayasri Royal Time for every wrist and every wall.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <button data-nav="catalog" class="bg-brand-500 hover:bg-brand-600 text-white font-semibold px-8 py-3 rounded-full shadow-lg shadow-brand-900/50 transition">Explore Collection</button>
+            <button data-nav="booking" class="border border-brand-500 text-white hover:bg-brand-500/20 font-semibold px-8 py-3 rounded-full transition">Order on WhatsApp</button>
+          </div>
+        </div>
+        <div class="relative flex justify-center">
+          <div class="absolute inset-0 bg-brand-600/20 blur-3xl rounded-full"></div>
+          <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden border border-brand-700 shadow-2xl shadow-brand-900/60">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Luxury wrist watch" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=window.PH">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <h2 class="font-heading text-3xl font-bold text-white text-center">Why Choose <span class="text-brand-500">Royal Time</span></h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featureGrid"></div>
+    </div>
+    <div class="bg-ink-800 border-y border-brand-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 text-center">
+        <h2 class="font-heading text-3xl font-bold text-white">Shop by Category</h2>
+        <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4" id="categoryTiles"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section-view">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-brand-300 tracking-[.3em] text-xs uppercase">Our Collection</p>
+        <h2 class="font-heading text-4xl font-bold text-white mt-2">Find Your Perfect Timepiece</h2>
+        <p class="text-gray-400 mt-3">Filter by category and enquire about any piece directly on WhatsApp.</p>
+      </div>
+      <div id="filterTabs" class="mt-8 flex flex-wrap justify-center gap-3"></div>
+      <p id="resultCount" class="text-center text-sm text-gray-500 mt-4"></p>
+      <div id="productGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <section id="booking" class="section-view">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-5 gap-10">
+      <div class="lg:col-span-2">
+        <p class="text-brand-300 tracking-[.3em] text-xs uppercase">Order / Enquiry</p>
+        <h2 class="font-heading text-4xl font-bold text-white mt-2">Reserve Your Watch</h2>
+        <p class="text-gray-400 mt-4">Fill in the form and your request opens directly in WhatsApp, so our team can confirm price, availability and delivery.</p>
+        <div class="mt-8 space-y-4 text-sm">
+          <div class="flex gap-3 items-start"><span class="text-brand-500 text-xl">☎</span><div><p class="text-white font-semibold">Phone / WhatsApp</p><a href="tel:+916381174355" class="text-gray-400 hover:text-brand-300">+91 63811 74355</a></div></div>
+          <div class="flex gap-3 items-start"><span class="text-brand-500 text-xl">⏰</span><div><p class="text-white font-semibold">Store Hours</p><p class="text-gray-400">Mon – Sat: 10:00 AM – 9:00 PM<br>Sunday: 11:00 AM – 6:00 PM</p></div></div>
+          <div class="flex gap-3 items-start"><span class="text-brand-500 text-xl">✔</span><div><p class="text-white font-semibold">Genuine Products</p><p class="text-gray-400">Warranty and free battery check on every watch.</p></div></div>
+        </div>
+        <div id="selectedPreview" class="hidden mt-8 bg-ink-700 border border-brand-800 rounded-2xl p-4 flex gap-4 items-center"></div>
+      </div>
+      <form id="bookingForm" class="lg:col-span-3 bg-ink-800 border border-brand-900 rounded-3xl p-6 sm:p-8 space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label class="block text-sm text-gray-300 mb-1" for="fName">Full Name *</label><input id="fName" type="text" placeholder="Your name"></div>
+          <div><label class="block text-sm text-gray-300 mb-1" for="fPhone">Your Phone *</label><input id="fPhone" type="tel" placeholder="10-digit mobile number"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label class="block text-sm text-gray-300 mb-1" for="fCategory">Category *</label><select id="fCategory"></select></div>
+          <div><label class="block text-sm text-gray-300 mb-1" for="fProduct">Product *</label><select id="fProduct"></select></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label class="block text-sm text-gray-300 mb-1" for="fQty">Quantity</label><input id="fQty" type="number" min="1" max="20" value="1"></div>
+          <div><label class="block text-sm text-gray-300 mb-1" for="fMode">Order Type</label>
+            <select id="fMode"><option value="Store Pickup">Store Pickup</option><option value="Home Delivery">Home Delivery</option><option value="Visit Store">Visit Store to See</option></select></div>
+        </div>
+        <div id="addressWrap" class="hidden"><label class="block text-sm text-gray-300 mb-1" for="fAddress">Delivery Address *</label><textarea id="fAddress" rows="2" placeholder="House no, street, city, pincode"></textarea></div>
+        <div id="visitWrap" class="hidden sm:grid-cols-2 gap-5">
+          <div><label class="block text-sm text-gray-300 mb-1" for="fDate">Visit Date</label><input id="fDate" type="date"></div>
+          <div><label class="block text-sm text-gray-300 mb-1" for="fTime">Visit Time</label><input id="fTime" type="time"></div>
+        </div>
+        <div class="flex items-center gap-3"><input id="fGift" type="checkbox" class="!w-5 !h-5 accent-red-700"><label for="fGift" class="text-sm text-gray-300">Gift wrap this order 🎁</label></div>
+        <div><label class="block text-sm text-gray-300 mb-1" for="fMsg">Additional Message</label><textarea id="fMsg" rows="3" placeholder="Strap type, colour preference, budget…"></textarea></div>
+        <p id="formError" class="hidden text-sm text-red-400"></p>
+        <div id="priceSummary" class="text-sm text-gray-400"></div>
+        <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3.5 rounded-full transition">Send Order on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="about" class="section-view">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="rounded-3xl overflow-hidden border border-brand-800 aspect-[4/3]">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Watch display at Jayasri Royal Time" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=window.PH">
+        </div>
+        <div>
+          <p class="text-brand-300 tracking-[.3em] text-xs uppercase">Our Story</p>
+          <h2 class="font-heading text-4xl font-bold text-white mt-2">The Art of <span class="text-brand-500">Timekeeping</span></h2>
+          <p class="text-gray-400 mt-5 leading-relaxed">Jayasri Royal Time is a family-run watch shop built on trust, craftsmanship and honest pricing. From classic analog dials and sporty digital watches to feature-rich smartwatches and elegant wall clocks, every piece is chosen for quality, style and lasting value.</p>
+          <p class="text-gray-400 mt-4 leading-relaxed">Our team helps you choose the right watch, sizes the strap for you and stands behind every purchase with after-sales service.</p>
+          <button data-nav="booking" class="mt-8 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-8 py-3 rounded-full transition">Talk to Us</button>
+        </div>
+      </div>
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-5" id="statsGrid"></div>
+      <div class="mt-16 grid md:grid-cols-3 gap-6" id="valuesGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-brand-900 bg-ink-900 mt-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-500">
+    <p>© <span id="yr"></span> Jayasri Royal Time. All rights reserved.</p>
+    <a href="https://wa.me/916381174355" target="_blank" rel="noopener" class="text-brand-300 hover:text-white">WhatsApp: +91 63811 74355</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/916381174355?text=Hello%20Jayasri%20Royal%20Time" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed right-5 z-40 bg-brand-500 hover:bg-brand-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl shadow-brand-900/60 text-2xl" style="bottom:calc(1.25rem + env(safe-area-inset-bottom, 0px))">💬</a>
+
+<script>
+(function () {
+  'use strict';
+  const PHONE = '916381174355';
+  const CATEGORIES = ['Digital', 'Analog', 'Smart', 'Wall Clock'];
+  const CAT_LABEL = { 'Digital':'Digital Watches', 'Analog':'Analog Watches', 'Smart':'Smart Watches', 'Wall Clock':'Wall Clocks' };
+  const CAT_ICON = { 'Digital':'🔢', 'Analog':'🕰️', 'Smart':'⌚', 'Wall Clock':'🏛️' };
+  const U = 'https://images.unsplash.com/photo-';
+  const Q = '?auto=format&fit=crop&w=700&q=80';
+  const products = [
+    { id:1, name:'Royal Crimson Chronograph', category:'Analog', price:4999, image:U+'1523275335684-37898b6baf30'+Q, description:'Stainless steel case, sapphire-style glass and a deep red dial.' },
+    { id:2, name:'Classic Leather Dress Watch', category:'Analog', price:3299, image:U+'1524592094714-0f0654e20314'+Q, description:'Slim black dial with genuine leather strap for formal wear.' },
+    { id:3, name:'Noir Automatic Skeleton', category:'Analog', price:7499, image:U+'1547996160-81dfa63595aa'+Q, description:'Self-winding movement visible through the open-heart dial.' },
+    { id:4, name:'Titan Steel Mesh Analog', category:'Analog', price:2799, image:U+'1522312346375-d1a52e2b99b3'+Q, description:'Water-resistant analog with a milanese mesh band.' },
+    { id:5, name:'Street Pro Digital', category:'Digital', price:1599, image:U+'1434056886845-dac89ffe9b56'+Q, description:'LED backlight, stopwatch, dual alarm and 50m water resistance.' },
+    { id:6, name:'Retro Black Digital', category:'Digital', price:1199, image:U+'1539874754764-5a96559165b0'+Q, description:'Vintage-style square digital with calendar and EL backlight.' },
+    { id:7, name:'Sport Shock Digital', category:'Digital', price:1899, image:U+'1508057198894-247b23fe5ade'+Q, description:'Rugged shock-resistant build for outdoor and gym use.' },
+    { id:8, name:'Royal Fit Smartwatch', category:'Smart', price:3499, image:U+'1546868871-7041f2a55e12'+Q, description:'AMOLED display, heart-rate, SpO2, sleep tracking and calls.' },
+    { id:9, name:'Active Pro Smartwatch', category:'Smart', price:4999, image:U+'1508685096489-7aacd43bd3b1'+Q, description:'Built-in GPS, 100+ sport modes and 7-day battery life.' },
+    { id:10, name:'Ultra Black Smart Band', category:'Smart', price:2299, image:U+'1575311373937-040b8e1fd5b6'+Q, description:'Slim smart band with notifications and fitness tracking.' },
+    { id:11, name:'Heritage Pendulum Wall Clock', category:'Wall Clock', price:3999, image:U+'1495364141860-b0d03eccd065'+Q, description:'Wooden finish pendulum clock with a soft chime.' },
+    { id:12, name:'Modern Silent Wall Clock', category:'Wall Clock', price:1499, image:U+'1563861826100-9cb868fdbe1c'+Q, description:'Minimal black frame, silent sweep movement, 30 cm dial.' }
+  ];
+  const IMG = {"1": "data:image/jpeg;base64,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
